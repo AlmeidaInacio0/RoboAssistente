@@ -15,7 +15,7 @@ public class Main {
         int escolha;
         boolean continuar = true;
 
-        Usuario usuario =  UsuarioService.configurarUsuario(sc);
+       //  Usuario usuario =  UsuarioService.configurarUsuario(sc);
 
         while (continuar) {
             System.out.println("=====ASSISTENTE=====");
@@ -68,8 +68,7 @@ public class Main {
             System.out.println("2: Mostrar os eventos: ");
             System.out.println("3: Pesquisar eventos pelo ID: ");
             System.out.println("4: Editar evento: ");
-            System.out.println("5: Ordernar evento: ");
-            System.out.println("6: Excluir evento: ");
+            System.out.println("5: Excluir evento: ");
             System.out.println("0: Voltar ao menu principal...");
 
             switch (opcao = sc.nextInt()) {
@@ -79,18 +78,51 @@ public class Main {
                 case 2:
                     eventoService.exibirEventos();
 
+
                     break;
                 case 3:
-                    System.out.println("Pesquisar evento");
+                    System.out.println("Digite o ID do evento: ");
+                    int id = sc.nextInt();
+
+                    Evento evento = eventoService.pesquisarID(id);
+
+                    if (evento != null) {
+                        evento.exibirEvento();
+                    } else {
+                        System.out.println("Evento não encontrado!");
+                    }
                    break;
                 case 4:
-                    System.out.println("Editar evento");
+                    eventoService.editarEvento(sc);
                     break;
+
                 case 5:
-                    System.out.println("Ordernar evento");
-                    break;
-                case 6:
-                    System.out.println("Excluir evento");
+
+                    System.out.println("Digite o ID do evento: ");
+                    int idExcluir = sc.nextInt();
+                    sc.nextLine();
+
+                    Evento eventoExcluir = eventoService.pesquisarID(idExcluir);
+                    if (eventoExcluir != null) {
+                        eventoExcluir.exibirEvento();
+
+                        System.out.println("TEM CERTEZA QUE DESEJA REMOVER ESSE EVENTO? ");
+                        System.out.println("1- SIM ");
+                        System.out.println("2- NãO ");
+
+                        int escolha = sc.nextInt();
+
+                        if (escolha == 1) {
+                           boolean excluido = eventoService.excluirEvento(idExcluir);
+
+                           if (excluido) {
+                               System.out.println("Evento excluido com sucesso!");
+                           }
+                        }else if (escolha == 2) {
+                            System.out.println("Exclusão cancelada!");
+                        }
+                    }else
+                        System.out.println("Evento não encontrado!");
                     break;
                 case 0:
                     continuar = false;
