@@ -1,18 +1,21 @@
 import model.Evento;
+import model.Usuario;
+import service.EventoService;
+import service.UsuarioService;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.time.format.DateTimeFormatter;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
         int escolha;
         boolean continuar = true;
+
+        Usuario usuario =  UsuarioService.configurarUsuario(sc);
 
         while (continuar) {
             System.out.println("=====ASSISTENTE=====");
@@ -53,6 +56,7 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
         ArrayList<Evento> eventos = new ArrayList<>();
+        EventoService eventoService = new EventoService();
 
         int opcao;
         boolean continuar = true;
@@ -61,7 +65,7 @@ public class Main {
             System.out.println("=====Ola seja bem vindo ao menu de eventos, escolha uma das opções a baixo===== ");
 
             System.out.println("1: Criar evento: ");
-            System.out.println("2: Listar os eventos: ");
+            System.out.println("2: Mostrar os eventos: ");
             System.out.println("3: Pesquisar eventos pelo ID: ");
             System.out.println("4: Editar evento: ");
             System.out.println("5: Ordernar evento: ");
@@ -70,28 +74,11 @@ public class Main {
 
             switch (opcao = sc.nextInt()) {
                 case 1:
-                    System.out.println("Criar evento");
-
-                    System.out.println("Digite o ID do evento: ");
-                    int id = sc.nextInt();
-                    sc.nextLine();
-
-                    System.out.println("Digite o titulo do evento: ");
-                    String titulo = sc.nextLine();
-
-                    System.out.println("Digite a data e hora desejada para o evento: ");
-                    LocalDateTime dataHora = LocalDateTime.parse(sc.nextLine(), formatter);
-
-                    System.out.println("Digite o descricao do evento: ");
-                    String descricao = sc.nextLine();
-
-                    eventos.add(new Evento(id, titulo, dataHora, descricao));
+                   eventoService.criarEvento(sc);
                     break;
                 case 2:
-                    System.out.println("Listar eventos");
-                    for (Evento evento : eventos) {
-                        evento.exibirEvento();
-                        }
+                    eventoService.exibirEventos();
+
                     break;
                 case 3:
                     System.out.println("Pesquisar evento");
