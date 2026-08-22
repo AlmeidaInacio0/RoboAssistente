@@ -36,17 +36,13 @@ public class EventoService {
     public void exibirEventos(){
         if(eventos.isEmpty()){
             System.out.println("Nenhum evento encontrado");
-        }else {
+            return;
+        }
             for (Evento evento : eventos) {
                 evento.exibirEvento();
-            }
         }
     }
     public Evento pesquisarID(int id){
-        if(eventos.isEmpty()){
-            System.out.println("Não existem eventos cadastrados");
-            return null;
-        }
         for (Evento evento : eventos) {
             if(evento.getId() == id){
                 return evento;

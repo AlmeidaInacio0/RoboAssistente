@@ -15,7 +15,7 @@ public class Main {
         int escolha;
         boolean continuar = true;
 
-       //  Usuario usuario =  UsuarioService.configurarUsuario(sc);
+        Usuario usuario =  UsuarioService.configurarUsuario(sc);
 
         while (continuar) {
             System.out.println("=====ASSISTENTE=====");
